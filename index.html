@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Jhonatan Salcedo — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --maroon: #861F41;
+    --orange: #E87722;
+    --dark:   #111111;
+    --mid:    #444444;
+    --light:  #888888;
+    --border: #E5E5E5;
+    --bg:     #FFFFFF;
+    --bg2:    #F8F8F8;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--dark); font-size: 15px; line-height: 1.6; }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 40px; height: 56px;
+  }
+  .nav-name { font-weight: 600; font-size: 15px; color: var(--dark); text-decoration: none; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { color: var(--mid); text-decoration: none; font-size: 13px; transition: color 0.15s; }
+  .nav-links a:hover { color: var(--maroon); }
+  section { padding: 80px 40px; }
+  .inner { max-width: 860px; margin: 0 auto; }
+  .section-label { font-size: 11px; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: var(--maroon); margin-bottom: 10px; }
+  h2 { font-size: 26px; font-weight: 700; color: var(--dark); margin-bottom: 28px; }
+  p { color: var(--mid); line-height: 1.75; margin-bottom: 14px; }
+
+  /* Hero */
+  #hero { min-height: 100vh; display: flex; align-items: center; padding-top: 56px; border-bottom: 1px solid var(--border); }
+  .hero-label { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--light); margin-bottom: 18px; }
+  .hero-name { font-size: clamp(38px, 5.5vw, 60px); font-weight: 700; color: var(--dark); line-height: 1.05; margin-bottom: 18px; }
+  .hero-name span { color: var(--maroon); }
+  .hero-sub { font-size: 16px; font-weight: 300; color: var(--mid); max-width: 500px; line-height: 1.7; margin-bottom: 24px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 20px; font-size: 13px; color: var(--light); margin-bottom: 32px; }
+  .hero-meta span::before { content: '— '; }
+  .hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+  .btn { display: inline-block; padding: 10px 22px; border-radius: 6px; font-size: 13px; font-weight: 500; text-decoration: none; transition: opacity 0.15s; }
+  .btn:hover { opacity: 0.8; }
+  .btn-dark { background: var(--dark); color: white; }
+  .btn-outline { border: 1.5px solid var(--border); color: var(--mid); background: white; }
+
+  /* About */
+  #about { background: var(--bg2); border-bottom: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .stat { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 18px; }
+  .stat-num { font-size: 30px; font-weight: 700; color: var(--maroon); line-height: 1; }
+  .stat-desc { font-size: 12px; color: var(--light); margin-top: 4px; }
+
+  /* Resume */
+  #resume { border-bottom: 1px solid var(--border); }
+  .resume-block { margin-bottom: 36px; }
+  .resume-block-title { font-size: 11px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--light); border-bottom: 1px solid var(--border); padding-bottom: 8px; margin-bottom: 18px; }
+  .resume-item { margin-bottom: 22px; }
+  .resume-row { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px; margin-bottom: 4px; }
+  .resume-title { font-size: 15px; font-weight: 600; color: var(--dark); }
+  .resume-org { font-size: 13px; color: var(--maroon); font-weight: 500; }
+  .resume-date { font-size: 12px; color: var(--light); }
+  .resume-desc { font-size: 13px; color: var(--mid); line-height: 1.7; margin-top: 6px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag { font-size: 11px; font-weight: 500; color: var(--mid); background: var(--bg2); border: 1px solid var(--border); padding: 3px 10px; border-radius: 4px; }
+  .skills-table { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .skill-group-name { font-size: 12px; font-weight: 600; color: var(--dark); margin-bottom: 6px; }
+  .skill-list { font-size: 13px; color: var(--mid); line-height: 1.8; }
+  .download-row { margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); }
+
+  /* Projects */
+  #projects { background: var(--bg2); border-bottom: 1px solid var(--border); }
+  .project-item { padding: 22px 0; border-bottom: 1px solid var(--border); }
+  .project-item:last-child { border-bottom: none; }
+  .project-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .project-name { font-size: 15px; font-weight: 600; color: var(--dark); }
+  .project-period { font-size: 12px; color: var(--light); }
+  .project-desc { font-size: 13.5px; color: var(--mid); line-height: 1.75; margin-bottom: 10px; }
+
+  /* Prototypes */
+  #prototypes { border-bottom: 1px solid var(--border); }
+  .proto-note { font-size: 13px; color: var(--light); margin-bottom: 24px; }
+  .proto-row { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 10px; }
+  .proto-wrap { flex-shrink: 0; }
+  .proto-frame { width: 155px; border: 2px solid #222; border-radius: 16px; overflow: hidden; background: white; }
+  .proto-frame svg { width: 100%; display: block; }
+  .proto-caption { font-size: 11px; color: var(--light); text-align: center; margin-top: 7px; }
+
+  /* Code */
+  #code { background: var(--bg2); border-bottom: 1px solid var(--border); }
+  .code-block { background: #1a1a1a; border-radius: 8px; overflow: hidden; }
+  .code-bar { background: #2a2a2a; padding: 11px 18px; display: flex; align-items: center; gap: 6px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot-r { background: #FF5F57; } .dot-y { background: #FFBD2E; } .dot-g { background: #28CA41; }
+  .fname { font-size: 12px; color: #888; font-family: monospace; margin-left: 8px; }
+  pre { padding: 22px; overflow-x: auto; font-family: 'Courier New', monospace; font-size: 12.5px; line-height: 1.7; color: #ccc; margin: 0; }
+  .kw { color: #c792ea; } .fn { color: #82aaff; } .str { color: #c3e88d; } .cm { color: #546e7a; font-style: italic; } .nb { color: #f78c6c; }
+
+  /* Research */
+  #research { border-bottom: 1px solid var(--border); }
+  .paper-meta { font-size: 13px; color: var(--light); margin-bottom: 20px; }
+  .paper-title-text { font-size: 17px; font-weight: 600; color: var(--dark); margin-bottom: 22px; line-height: 1.4; }
+  .paper-section { margin-bottom: 20px; }
+  .paper-section h4 { font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--dark); margin-bottom: 6px; }
+  .paper-section p { font-size: 14px; }
+
+  /* Cover Letters */
+  #coverletters { background: var(--bg2); border-bottom: 1px solid var(--border); }
+  .letters-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .letter { background: white; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .letter-head { padding: 16px 20px; border-bottom: 1px solid var(--border); background: var(--bg2); }
+  .letter-role { font-size: 14px; font-weight: 600; color: var(--dark); }
+  .letter-type { font-size: 12px; color: var(--light); margin-top: 2px; }
+  .letter-body { padding: 20px; font-size: 13px; color: var(--mid); line-height: 1.8; }
+  .letter-body p { margin-bottom: 12px; }
+  .letter-sig { font-size: 13px; font-weight: 600; color: var(--dark); margin-top: 14px; }
+
+  /* Contact */
+  #contact { border-bottom: 1px solid var(--border); }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; max-width: 440px; }
+  .contact-link { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border: 1px solid var(--border); border-radius: 8px; text-decoration: none; color: var(--dark); font-size: 14px; transition: border-color 0.15s; }
+  .contact-link:hover { border-color: var(--maroon); }
+  .contact-link strong { font-weight: 600; display: block; font-size: 13px; }
+  .contact-link span { font-size: 12px; color: var(--light); }
+  .contact-icon { font-size: 16px; width: 22px; text-align: center; color: var(--maroon); font-weight: 700; }
+
+  /* Footer */
+  footer { padding: 22px 40px; background: var(--bg2); border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--light); flex-wrap: wrap; gap: 8px; }
+
+  @media (max-width: 700px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    section { padding: 60px 20px; }
+    .about-grid, .letters-grid { grid-template-columns: 1fr; gap: 24px; }
+    footer { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-name" href="#hero">Jhonatan Salcedo</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#prototypes">Prototypes</a></li>
+    <li><a href="#code">Code</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#coverletters">Cover Letters</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="hero">
+  <div class="inner">
+    <p class="hero-label">Portfolio</p>
+    <h1 class="hero-name">Jhonatan<br/><span>Salcedo</span></h1>
+    <p class="hero-sub">Computer Science student at Virginia Tech building toward a career in machine learning, data science, and soccer analytics.</p>
+    <div class="hero-meta">
+      <span>Virginia Tech, CS + Math</span>
+      <span>Expected Graduation: Fall 2026</span>
+      <span>Salem, VA</span>
+    </div>
+    <div class="hero-btns">
+      <a class="btn btn-dark" href="#projects">View Projects</a>
+      <a class="btn btn-outline" href="https://www.linkedin.com/in/jhonatan-carlos-salcedo-3a63b1381" target="_blank">LinkedIn</a>
+      <a class="btn btn-outline" href="https://github.com/jjc13727" target="_blank">GitHub</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="inner">
+    <p class="section-label">About</p>
+    <h2>Background</h2>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Computer Science student at Virginia Tech with a Mathematics minor, graduating Fall 2026. My focus is on machine learning engineering and data science, with a particular interest in sports analytics — especially soccer.</p>
+        <p>I care about building things that actually work. That means clean code, thoughtful design, and understanding the problem before writing a single line. Outside of school I built a full-stack church website from scratch and have been independently developing a soccer player ranking system.</p>
+        <p>I'm actively looking for full-time opportunities in ML, data science, and sports analytics.</p>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="stat-num">5+</div><div class="stat-desc">Major projects</div></div>
+        <div class="stat"><div class="stat-num">200</div><div class="stat-desc">Players ranked in soccer ML project</div></div>
+        <div class="stat"><div class="stat-num">3</div><div class="stat-desc">APIs integrated in WTM app</div></div>
+        <div class="stat"><div class="stat-num">6+</div><div class="stat-desc">Languages and frameworks</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="resume">
+  <div class="inner">
+    <p class="section-label">Resume</p>
+    <h2>Education & Skills</h2>
+    <div class="resume-block">
+      <div class="resume-block-title">Education</div>
+      <div class="resume-item">
+        <div class="resume-row">
+          <div><div class="resume-title">B.S. Computer Science, Mathematics Minor</div><div class="resume-org">Virginia Tech — Blacksburg, VA</div></div>
+          <div class="resume-date">Expected Fall 2026</div>
+        </div>
+        <div class="resume-desc">Relevant coursework: Systems Programming, HCI/Interaction Design, Comparative Languages, Cryptography, iOS Development, Data Structures & Algorithms, Statistics.</div>
+      </div>
+    </div>
+    <div class="resume-block">
+      <div class="resume-block-title">Technical Skills</div>
+      <div class="skills-table">
+        <div><div class="skill-group-name">Languages</div><div class="skill-list">Python · Swift · C · Java<br/>JavaScript · Haskell · Prolog</div></div>
+        <div><div class="skill-group-name">ML / Data</div><div class="skill-list">Pandas · NumPy · scikit-learn<br/>matplotlib · Kaggle</div></div>
+        <div><div class="skill-group-name">Web / Mobile</div><div class="skill-list">React · Vite · Node.js<br/>MongoDB · SwiftUI · SwiftData</div></div>
+        <div><div class="skill-group-name">Tools</div><div class="skill-list">Git · Figma · Xcode<br/>Linux · VS Code</div></div>
+      </div>
+    </div>
+    <div class="download-row">
+      <a class="btn btn-dark" href="Jhonatan_Salcedo_Portfolio.pdf" download>Download Resume PDF</a>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="inner">
+    <p class="section-label">Work</p>
+    <h2>Projects</h2>
+
+    <div class="project-item">
+      <div class="project-header"><div class="project-name">Soccer Player Ranking System</div><div class="project-period">Personal Project · Ongoing</div></div>
+      <p class="project-desc">A weighted scoring system evaluating approximately 200 professional soccer players using Kaggle FIFA datasets. I built custom rubrics combining objective statistics with manually assessed subjective metrics, applied min-max normalization across all categories, and visualized final rankings with matplotlib.</p>
+      <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">matplotlib</span><span class="tag">scikit-learn</span></div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header"><div class="project-name">WTM — What's The Move (iOS App)</div><div class="project-period">CS 3714 · Fall 2025</div></div>
+      <p class="project-desc">A full SwiftUI/SwiftData iOS app for college students to discover local events, movies, and outdoor activities. Integrates Ticketmaster, Geoapify, and TMDb APIs with persistent storage, multi-screen navigation, and a custom authentication flow built on MVC architecture.</p>
+      <div class="tags"><span class="tag">SwiftUI</span><span class="tag">SwiftData</span><span class="tag">Xcode</span><span class="tag">REST APIs</span><span class="tag">MVC</span></div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header"><div class="project-name">Malloclab — Dynamic Memory Allocator</div><div class="project-period">CS 3214 · Spring 2026</div></div>
+      <p class="project-desc">Implemented malloc, free, and realloc in C using segregated free lists with tuned size-class buckets. Fixed a coalesce bug causing fragmentation under stress, wrote a full mm_checkheap for heap validation, and scored approximately 89/100 on performance benchmarks.</p>
+      <div class="tags"><span class="tag">C</span><span class="tag">Systems Programming</span><span class="tag">Memory Management</span></div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header"><div class="project-name">Burke SDA Church Website</div><div class="project-period">Personal Project · 2024–Present</div></div>
+      <p class="project-desc">Designed and built a bilingual English/Spanish church website from scratch using React, Vite, Node.js, and MongoDB. I handled everything independently — design, frontend, backend, and deployment — as a beginner full-stack project. Actively in use by the church community.</p>
+      <div class="tags"><span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Vite</span></div>
+    </div>
+
+    <div class="project-item">
+      <div class="project-header"><div class="project-name">AEGS — Adaptive Ethical Gamification System</div><div class="project-period">CS 3744 · Spring 2026</div></div>
+      <p class="project-desc">Led UX research on an ethical gamification framework for health behavior change apps. Conducted semi-structured user interviews with three participants, synthesized findings into design requirements, built a high-fidelity prototype in Figma, and wrote a 15-page research paper grounded in the ACM Code of Ethics.</p>
+      <div class="tags"><span class="tag">Figma</span><span class="tag">UX Research</span><span class="tag">HCI</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="prototypes">
+  <div class="inner">
+    <p class="section-label">WTM iOS App</p>
+    <h2>Wireframe Prototypes</h2>
+    <p class="proto-note">Low-fidelity wireframes from the design phase of WTM. Scroll right to see all screens.</p>
+    <div class="proto-row">
+
+      <div class="proto-wrap">
+        <div class="proto-frame">
+          <svg viewBox="0 0 155 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="155" height="270" fill="#fff"/>
+            <rect x="22" y="22" width="111" height="62" rx="5" fill="#999"/>
+            <text x="77" y="58" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="15" font-weight="700">WTM</text>
+            <text x="77" y="104" text-anchor="middle" fill="#111" font-family="Inter,sans-serif" font-size="10.5" font-weight="600">Whats the Move</text>
+            <rect x="22" y="112" width="111" height="21" rx="4" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="77" y="126" text-anchor="middle" fill="#bbb" font-family="Inter,sans-serif" font-size="8.5">Enter Password</text>
+            <rect x="22" y="140" width="111" height="23" rx="4" fill="#111"/>
+            <text x="77" y="155" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="9.5" font-weight="600">Login</text>
+          </svg>
+        </div>
+        <div class="proto-caption">Login</div>
+      </div>
+
+      <div class="proto-wrap">
+        <div class="proto-frame">
+          <svg viewBox="0 0 155 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="155" height="270" fill="#fff"/>
+            <text x="9" y="17" fill="#111" font-family="Inter,sans-serif" font-size="9" font-weight="700">Saved Activities/Events</text>
+            <rect x="9" y="21" width="137" height="16" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="77" y="32" text-anchor="middle" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Search Saved Activities</text>
+            <line x1="9" y1="43" x2="146" y2="43" stroke="#eee" stroke-width="1"/>
+            <rect x="9" y="47" width="137" height="36" rx="3" fill="none" stroke="#eee" stroke-width="1"/>
+            <rect x="14" y="52" width="27" height="27" rx="2" fill="#999"/>
+            <text x="54" y="62" fill="#111" font-family="Inter,sans-serif" font-size="7.5" font-weight="600">Coldplay Concert</text>
+            <text x="54" y="72" fill="#777" font-family="Inter,sans-serif" font-size="6.5">Levi's Stadium</text>
+            <text x="54" y="80" fill="#aaa" font-family="Inter,sans-serif" font-size="6">2023-10-15 · Music</text>
+            <rect x="9" y="89" width="137" height="36" rx="3" fill="none" stroke="#eee" stroke-width="1"/>
+            <rect x="14" y="94" width="27" height="27" rx="2" fill="#999"/>
+            <text x="54" y="104" fill="#111" font-family="Inter,sans-serif" font-size="7.5" font-weight="600">VT vs UVA Football</text>
+            <text x="54" y="114" fill="#777" font-family="Inter,sans-serif" font-size="6.5">Lane Stadium</text>
+            <text x="54" y="122" fill="#aaa" font-family="Inter,sans-serif" font-size="6">2023-10-20 · Sports</text>
+            <rect x="9" y="131" width="137" height="36" rx="3" fill="none" stroke="#eee" stroke-width="1"/>
+            <rect x="14" y="136" width="27" height="27" rx="2" fill="#999"/>
+            <text x="54" y="146" fill="#111" font-family="Inter,sans-serif" font-size="7.5" font-weight="600">Peaceful Mindful</text>
+            <text x="54" y="156" fill="#777" font-family="Inter,sans-serif" font-size="6.5">Your Home</text>
+            <text x="54" y="164" fill="#aaa" font-family="Inter,sans-serif" font-size="6">2023-10-25 · Wellness</text>
+            <line x1="0" y1="240" x2="155" y2="240" stroke="#ddd" stroke-width="1"/>
+            <rect x="5" y="245" width="22" height="15" rx="2" fill="#444"/><rect x="34" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="63" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="92" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="121" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <text x="16" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Home</text>
+            <text x="45" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Events</text>
+            <text x="74" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Movies</text>
+            <text x="103" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Outdoor</text>
+            <text x="132" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Settings</text>
+          </svg>
+        </div>
+        <div class="proto-caption">Saved Events</div>
+      </div>
+
+      <div class="proto-wrap">
+        <div class="proto-frame">
+          <svg viewBox="0 0 155 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="155" height="270" fill="#fff"/>
+            <text x="9" y="17" fill="#111" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Search Events</text>
+            <rect x="9" y="21" width="137" height="34" rx="3" fill="#999"/>
+            <line x1="9" y1="60" x2="146" y2="60" stroke="#eee" stroke-width="1"/>
+            <rect x="9" y="66" width="120" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="78" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Search by Name</text>
+            <rect x="133" y="66" width="13" height="17" rx="3" fill="#eee"/>
+            <text x="139" y="77" text-anchor="middle" fill="#999" font-size="7">x</text>
+            <rect x="9" y="89" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="100" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Enter Category</text>
+            <text x="141" y="100" text-anchor="end" fill="#999" font-size="8">▾</text>
+            <rect x="9" y="112" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="123" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Radius</text>
+            <text x="141" y="123" text-anchor="end" fill="#999" font-size="8">▾</text>
+            <text x="9" y="143" fill="#111" font-family="Inter,sans-serif" font-size="7.5" font-weight="600">Search API</text>
+            <rect x="9" y="148" width="137" height="21" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <rect x="47" y="152" width="62" height="13" rx="6" fill="#888"/>
+            <text x="78" y="162" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="7" font-weight="600">Search</text>
+            <line x1="0" y1="240" x2="155" y2="240" stroke="#ddd" stroke-width="1"/>
+            <rect x="5" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="34" y="245" width="22" height="15" rx="2" fill="#444"/>
+            <rect x="63" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="92" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="121" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <text x="16" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Home</text>
+            <text x="45" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Events</text>
+            <text x="74" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Movies</text>
+            <text x="103" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Outdoor</text>
+            <text x="132" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Settings</text>
+          </svg>
+        </div>
+        <div class="proto-caption">Search Events</div>
+      </div>
+
+      <div class="proto-wrap">
+        <div class="proto-frame">
+          <svg viewBox="0 0 155 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="155" height="270" fill="#fff"/>
+            <text x="9" y="15" fill="#777" font-family="Inter,sans-serif" font-size="11">←</text>
+            <rect x="9" y="20" width="137" height="54" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="77" y="51" text-anchor="middle" fill="#bbb" font-family="Inter,sans-serif" font-size="8.5">Poster</text>
+            <text x="9" y="90" fill="#111" font-family="Inter,sans-serif" font-size="9.5" font-weight="700">ColdPlay concert</text>
+            <text x="9" y="103" fill="#555" font-family="Inter,sans-serif" font-size="7">Downtown LA, 2025 at the Kia Forum</text>
+            <text x="9" y="113" fill="#555" font-family="Inter,sans-serif" font-size="7">Dec 25, 2024 · Music</text>
+            <text x="9" y="127" fill="#777" font-family="Inter,sans-serif" font-size="6.5">Experience an unforgettable evening</text>
+            <text x="9" y="136" fill="#777" font-family="Inter,sans-serif" font-size="6.5">with Coldplay! Join thousands of fans...</text>
+            <rect x="9" y="148" width="137" height="23" rx="4" fill="#111"/>
+            <text x="77" y="163" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="9" font-weight="600">Buy Tickets</text>
+            <line x1="0" y1="240" x2="155" y2="240" stroke="#ddd" stroke-width="1"/>
+            <rect x="5" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="34" y="245" width="22" height="15" rx="2" fill="#444"/>
+            <rect x="63" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="92" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="121" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <text x="16" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Home</text>
+            <text x="45" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Events</text>
+            <text x="74" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Movies</text>
+            <text x="103" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Outdoor</text>
+            <text x="132" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Settings</text>
+          </svg>
+        </div>
+        <div class="proto-caption">Event Detail</div>
+      </div>
+
+      <div class="proto-wrap">
+        <div class="proto-frame">
+          <svg viewBox="0 0 155 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="155" height="270" fill="#fff"/>
+            <text x="9" y="17" fill="#111" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Search Movies</text>
+            <rect x="9" y="21" width="137" height="34" rx="3" fill="#999"/>
+            <line x1="9" y1="60" x2="146" y2="60" stroke="#eee" stroke-width="1"/>
+            <rect x="9" y="66" width="120" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="78" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Search by Name</text>
+            <rect x="133" y="66" width="13" height="17" rx="3" fill="#eee"/>
+            <text x="139" y="77" text-anchor="middle" fill="#999" font-size="7">x</text>
+            <rect x="9" y="89" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="100" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Rating</text>
+            <text x="141" y="100" text-anchor="end" fill="#999" font-size="8">▾</text>
+            <rect x="9" y="112" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="123" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Release Date</text>
+            <text x="141" y="123" text-anchor="end" fill="#999" font-size="8">▾</text>
+            <rect x="9" y="135" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="146" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Category</text>
+            <text x="141" y="146" text-anchor="end" fill="#999" font-size="8">▾</text>
+            <text x="9" y="166" fill="#111" font-family="Inter,sans-serif" font-size="7.5" font-weight="600">Search API</text>
+            <rect x="9" y="170" width="137" height="21" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <rect x="47" y="174" width="62" height="13" rx="6" fill="#888"/>
+            <text x="78" y="184" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="7" font-weight="600">Search</text>
+            <line x1="0" y1="240" x2="155" y2="240" stroke="#ddd" stroke-width="1"/>
+            <rect x="5" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="34" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="63" y="245" width="22" height="15" rx="2" fill="#444"/><rect x="92" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="121" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <text x="16" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Home</text>
+            <text x="45" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Events</text>
+            <text x="74" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Movies</text>
+            <text x="103" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Outdoor</text>
+            <text x="132" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Settings</text>
+          </svg>
+        </div>
+        <div class="proto-caption">Search Movies</div>
+      </div>
+
+      <div class="proto-wrap">
+        <div class="proto-frame">
+          <svg viewBox="0 0 155 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="155" height="270" fill="#fff"/>
+            <text x="9" y="15" fill="#111" font-family="Inter,sans-serif" font-size="9" font-weight="700">Search Outdoor Entertainment</text>
+            <rect x="9" y="21" width="137" height="34" rx="3" fill="#999"/>
+            <line x1="9" y1="60" x2="146" y2="60" stroke="#eee" stroke-width="1"/>
+            <rect x="9" y="66" width="120" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="78" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Search by Name</text>
+            <rect x="133" y="66" width="13" height="17" rx="3" fill="#eee"/>
+            <text x="139" y="77" text-anchor="middle" fill="#999" font-size="7">x</text>
+            <rect x="9" y="89" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="100" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Category</text>
+            <text x="141" y="100" text-anchor="end" fill="#999" font-size="8">▾</text>
+            <rect x="9" y="112" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="123" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Radius</text>
+            <text x="141" y="123" text-anchor="end" fill="#999" font-size="8">▾</text>
+            <text x="9" y="143" fill="#111" font-family="Inter,sans-serif" font-size="7.5" font-weight="600">Search API</text>
+            <rect x="9" y="148" width="137" height="21" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <rect x="47" y="152" width="62" height="13" rx="6" fill="#888"/>
+            <text x="78" y="162" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="7" font-weight="600">Search</text>
+            <line x1="0" y1="240" x2="155" y2="240" stroke="#ddd" stroke-width="1"/>
+            <rect x="5" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="34" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="63" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="92" y="245" width="22" height="15" rx="2" fill="#444"/>
+            <rect x="121" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <text x="16" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Home</text>
+            <text x="45" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Events</text>
+            <text x="74" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Movies</text>
+            <text x="103" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Outdoor</text>
+            <text x="132" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Settings</text>
+          </svg>
+        </div>
+        <div class="proto-caption">Outdoor Search</div>
+      </div>
+
+      <div class="proto-wrap">
+        <div class="proto-frame">
+          <svg viewBox="0 0 155 270" xmlns="http://www.w3.org/2000/svg">
+            <rect width="155" height="270" fill="#fff"/>
+            <text x="9" y="17" fill="#111" font-family="Inter,sans-serif" font-size="10.5" font-weight="700">Settings</text>
+            <text x="9" y="32" fill="#111" font-family="Inter,sans-serif" font-size="7.5" font-weight="600">Username</text>
+            <rect x="9" y="36" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="77" y="48" text-anchor="middle" fill="#555" font-family="Inter,sans-serif" font-size="7">GamerTag123</text>
+            <rect x="9" y="59" width="137" height="17" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="71" fill="#bbb" font-family="Inter,sans-serif" font-size="7">Favorite Category</text>
+            <text x="141" y="71" text-anchor="end" fill="#999" font-size="8">▾</text>
+            <text x="9" y="90" fill="#111" font-family="Inter,sans-serif" font-size="7.5" font-weight="600">Security</text>
+            <line x1="9" y1="94" x2="146" y2="94" stroke="#eee" stroke-width="1"/>
+            <text x="9" y="106" fill="#aaa" font-family="Inter,sans-serif" font-size="6.5">Security Questions</text>
+            <text x="9" y="115" fill="#777" font-family="Inter,sans-serif" font-size="6.5">What is the name of...?</text>
+            <rect x="9" y="119" width="137" height="15" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="130" fill="#bbb" font-family="Inter,sans-serif" font-size="6.5">Enter Answer</text>
+            <rect x="9" y="139" width="137" height="15" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="150" fill="#bbb" font-family="Inter,sans-serif" font-size="6.5">Enter Password</text>
+            <rect x="9" y="159" width="137" height="15" rx="3" fill="none" stroke="#ccc" stroke-width="1"/>
+            <text x="17" y="170" fill="#bbb" font-family="Inter,sans-serif" font-size="6.5">Verify Password</text>
+            <rect x="9" y="180" width="137" height="21" rx="3" fill="#333"/>
+            <text x="77" y="194" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="7.5" font-weight="700">SET PASSWORD</text>
+            <line x1="0" y1="240" x2="155" y2="240" stroke="#ddd" stroke-width="1"/>
+            <rect x="5" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="34" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="63" y="245" width="22" height="15" rx="2" fill="#222"/><rect x="92" y="245" width="22" height="15" rx="2" fill="#222"/>
+            <rect x="121" y="245" width="22" height="15" rx="2" fill="#444"/>
+            <text x="16" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Home</text>
+            <text x="45" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Events</text>
+            <text x="74" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Movies</text>
+            <text x="103" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Outdoor</text>
+            <text x="132" y="256" text-anchor="middle" fill="white" font-family="Inter,sans-serif" font-size="4.5">Settings</text>
+          </svg>
+        </div>
+        <div class="proto-caption">Settings</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section id="code">
+  <div class="inner">
+    <p class="section-label">Source Code</p>
+    <h2>Soccer Ranking Algorithm</h2>
+    <p style="max-width:560px; margin-bottom:22px;">Weighted scoring system that evaluates professional soccer players across normalized statistical categories. Full source on GitHub.</p>
+    <div class="code-block">
+      <div class="code-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span class="fname">soccer_ranking.py</span>
+      </div>
+      <pre><span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+
+<span class="cm"># Configurable weights — easy to tune per use case</span>
+WEIGHTS = {
+    <span class="str">'pace'</span>:       <span class="nb">0.15</span>,
+    <span class="str">'shooting'</span>:   <span class="nb">0.20</span>,
+    <span class="str">'passing'</span>:    <span class="nb">0.20</span>,
+    <span class="str">'dribbling'</span>:  <span class="nb">0.15</span>,
+    <span class="str">'defending'</span>:  <span class="nb">0.15</span>,
+    <span class="str">'physic'</span>:     <span class="nb">0.10</span>,
+    <span class="str">'subjective'</span>: <span class="nb">0.05</span>,
+}
+
+<span class="kw">def</span> <span class="fn">normalize</span>(series: pd.Series) -> pd.Series:
+    <span class="str">"""Min-max normalize a column to 0-100."""</span>
+    lo, hi = series.min(), series.max()
+    <span class="kw">if</span> hi == lo:
+        <span class="kw">return</span> pd.Series([<span class="nb">50.0</span>] * len(series))
+    <span class="kw">return</span> (series - lo) / (hi - lo) * <span class="nb">100</span>
+
+<span class="kw">def</span> <span class="fn">compute_rankings</span>(df: pd.DataFrame, subjective: dict) -> pd.DataFrame:
+    <span class="str">"""Apply weighted scoring and return sorted DataFrame."""</span>
+    cols = [<span class="str">'pace'</span>, <span class="str">'shooting'</span>, <span class="str">'passing'</span>,
+            <span class="str">'dribbling'</span>, <span class="str">'defending'</span>, <span class="str">'physic'</span>]
+
+    normed = {c: normalize(df[c]) <span class="kw">for</span> c <span class="kw">in</span> cols}
+    normed[<span class="str">'subjective'</span>] = df[<span class="str">'short_name'</span>].map(
+        <span class="kw">lambda</span> n: subjective.get(n, <span class="nb">50.0</span>)
+    )
+    df[<span class="str">'composite_score'</span>] = sum(
+        normed[col] * w <span class="kw">for</span> col, w <span class="kw">in</span> WEIGHTS.items()
+    )
+    <span class="kw">return</span> df.sort_values(<span class="str">'composite_score'</span>,
+                          ascending=<span class="nb">False</span>).reset_index(drop=<span class="nb">True</span>)</pre>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="inner">
+    <p class="section-label">Academic Writing</p>
+    <h2>Research Paper</h2>
+    <p class="paper-meta">CS 3744: HCI / Interaction Design · Virginia Tech · Spring 2026 · Jhonatan Carlos Salcedo</p>
+    <p class="paper-title-text">AEGS: An Adaptive Ethical Gamification System for Health Behavior Change</p>
+    <div class="paper-section"><h4>Abstract</h4><p>This paper presents AEGS, a design framework for applying gamification to health behavior change apps while maintaining ethical responsibility to users. Drawing on user research, gamification literature, and the ACM Code of Ethics, it proposes principles balancing engagement with transparency, autonomy, and wellbeing. A Figma prototype was evaluated through semi-structured interviews with three participants.</p></div>
+    <div class="paper-section"><h4>Introduction</h4><p>Gamification is widespread in health apps but poorly designed mechanics can manipulate users, undermine intrinsic motivation, or create anxiety. This paper asks how we design gamified health apps that are genuinely helpful rather than merely engaging, grounding design decisions in empirical user research and established ethical principles.</p></div>
+    <div class="paper-section"><h4>User Research Findings</h4><p>Semi-structured interviews revealed three key themes: streak anxiety (stress about breaking streaks over actual health needs), opaque goals (confusion about how metrics are calculated), and social comparison pressure (leaderboards creating stress instead of motivation). These directly shaped AEGS design requirements.</p></div>
+    <div class="paper-section"><h4>Core Design Principles</h4><p>Transparent Progress — all metrics explained in plain language. Flexible Streaks — rest days that don't penalize users. Autonomy-Preserving Goals — users define their own goals and the system adapts. Optional Social Features — leaderboards off by default, opt-in only.</p></div>
+    <div class="paper-section"><h4>Conclusion</h4><p>AEGS demonstrates that gamification and ethical design are not in tension. They reinforce each other when designers take user autonomy seriously from the start. Future work should evaluate AEGS over longer time horizons with a broader participant pool.</p></div>
+  </div>
+</section>
+
+<section id="coverletters">
+  <div class="inner">
+    <p class="section-label">Professional Documents</p>
+    <h2>Cover Letters</h2>
+    <div class="letters-grid">
+      <div class="letter">
+        <div class="letter-head"><div class="letter-role">HCI / App Development Role</div><div class="letter-type">Mobile Application Designer / Developer</div></div>
+        <div class="letter-body">
+          <p>I am writing to express my interest in a mobile application design and development role. As a CS student at Virginia Tech with hands-on iOS development experience and an HCI research background, I'm confident I can contribute from day one.</p>
+          <p>In CS 3744 I led the design of AEGS through the full UX research process: user interviews, requirements synthesis, Figma prototyping, and a 15-page research paper grounded in the ACM Code of Ethics. I learned that good design is about understanding your users deeply, not just what looks good.</p>
+          <p>On the engineering side I built WTM, a full SwiftUI iOS app integrating three external APIs with persistent SwiftData storage. That project sharpened my ability to balance technical constraints with a clean user experience, which I think is the core challenge in any app development role.</p>
+          <div class="letter-sig">Sincerely, Jhonatan Carlos Salcedo</div>
+        </div>
+      </div>
+      <div class="letter">
+        <div class="letter-head"><div class="letter-role">Data Scientist / Sports Analytics</div><div class="letter-type">ML Engineer · Soccer Analytics</div></div>
+        <div class="letter-body">
+          <p>I'm applying for a data scientist or sports analytics role. I'm a CS student at Virginia Tech with a Mathematics minor, a genuine interest in soccer, and hands-on experience building data-driven systems from scratch.</p>
+          <p>I've independently been developing a soccer player ranking system evaluating around 200 professional players using Kaggle FIFA data. Building it pushed me to think carefully about what statistics actually measure versus what they miss — which is the most important question in analytics work.</p>
+          <p>I follow player evaluation closely, care about how metrics like xG and progressive passes translate to real decisions, and believe there's still meaningful work to be done at the intersection of data and soccer. I want to be part of that.</p>
+          <div class="letter-sig">Sincerely, Jhonatan Carlos Salcedo</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="inner">
+    <p class="section-label">Contact</p>
+    <h2>Get in Touch</h2>
+    <p style="max-width:460px; margin-bottom:24px;">Graduating Fall 2026. Looking for full-time opportunities in ML, data science, and sports analytics. Open to software engineering and iOS roles as well.</p>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:juan1517061@gmail.com">
+        <span class="contact-icon">@</span>
+        <div><strong>Email</strong><span>juan1517061@gmail.com</span></div>
+      </a>
+      <a class="contact-link" href="https://www.linkedin.com/in/jhonatan-carlos-salcedo-3a63b1381" target="_blank">
+        <span class="contact-icon">in</span>
+        <div><strong>LinkedIn</strong><span>linkedin.com/in/jhonatan-carlos-salcedo-3a63b1381</span></div>
+      </a>
+      <a class="contact-link" href="https://github.com/jjc13727" target="_blank">
+        <span class="contact-icon">gh</span>
+        <div><strong>GitHub</strong><span>github.com/jjc13727</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Jhonatan Carlos Salcedo · Virginia Tech CS · Fall 2026</span>
+  <span>juan1517061@gmail.com</span>
+</footer>
+
+</body>
+</html>
